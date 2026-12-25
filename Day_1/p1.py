@@ -1,11 +1,11 @@
 from math import prod
 
 
-def main(input):
+def main(input_lines):
     
     appearances = {}
 
-    for line in input:
+    for line in input_lines:
         if line in appearances:
             appearances[line] += 1
         else:
