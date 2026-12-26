@@ -1,0 +1,48 @@
+-------| Part 1 |-------
+
+#...#
+.#..#
+....#
+.....
+##..#
+
+squares = [
+    [(0, 0), (0, 4), (4, 0), (4, 4)],
+    [(1, 1), (1, 4), (4, 1), (4, 4)]
+]
+
+process:
+    loop each line
+        for each # add data to dict:
+            [(line_i, tile_i), [distance to previous #'s on same line]]
+            only add this data to dict if there are at least two instances of the previous line for that line
+
+#...#
+.#..#
+....#
+.....
+##..#
+
+dict = {
+    0: [
+        [(0,0), []],
+        [(0,4), [4]]
+    ], 
+    
+    1: [
+        [(1,1), []],
+        [(1,4), [3]]
+    ],
+
+    4: [
+        [(4,0), []],
+        [(4,1), [1]],
+        [(4,4), [4,3]]
+    ]
+}
+
+for each element in dict [(line_i, tile_i), [dist_1, dist_2...]]:
+    loop through dists:
+        if (line_i+current_dist, tile_i) exists:
+            if (line_i+current_dist, tile_i-current_dist) exists:
+                we have a square
