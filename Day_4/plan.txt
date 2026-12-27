@@ -1,0 +1,24 @@
+barcode = o??v???y
+
+unique chars = 3
+therefore min instructions = 3
+
+len(barcode) = 8
+therefore max instructions = 8
+
+3 <= len(code) <= 8
+
+loop code_length from 3 to 8 (inclusive):
+    code = '?' * code_length
+    loop character_index in range(len(barcode)):
+        if barcode[character_index] == '?':
+            continue
+
+        code_index = character_index % code_length
+        if barcode[character_index] not in ['?', code[code_index]]:
+            move to next code_length loop
+    
+    replace all '?' in code with a character already used (pick a character if none are used)
+    return code_length
+
+sum code_lengths
