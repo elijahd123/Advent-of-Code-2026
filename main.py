@@ -1,8 +1,8 @@
 from Utils.read_file import TextFile
 
-from Day_5 import p1, p2
+from Day_6 import p1, p2
 
-day = 5
+day = 6
 
 input_file_path = f"Day_{day}/input.txt"
 input_file = TextFile(input_file_path)
