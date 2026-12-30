@@ -1,0 +1,41 @@
+part 1:
+
+generate grid, then keep removing nodes with 2 or 3 connections (corners and edges) until one node remains.
+
+part 2:
+
+pick a corner (2 connections)
+Set the coords of the corner to (0,0)
+From that corner, pick an adjacent edge (3 connections).
+Set the coords of that edge to (1,0)
+do the same for the unexplored edge adjacent to the current edge, setting its coords to (2,0)
+Repeat until a corner is reached.
+Get the unexplored edge adjacent to that corner, and set its coords to (corner's x, 1).
+get the unexplored node that is both adjacent to that edge and to an explored node.
+set its coords to (corner's x - 1, 1)
+Repeat all the way along until an edge is reached.
+Then repeat for the next row etc. until the last corner is reached.
+
+At this point every node has coords.
+NOTE: as the nodes' coords are being generated, take note of the coords of nodes 1, 2, 3, and 2026
+In fact, once the coords of those 4 nodes are found, no more coords need to be generated, since the rest of the solution works solely off of those coords.
+
+Ideally the coords will be:
+    1 -> (47, 30)
+    2 -> (29, 59)
+    3 -> (56, 35)
+
+at which point the answer is the coords of 2026.
+
+Reallistically, those will not be the coords.
+Start by checking if there is a possible translation to map the coords onto the ideal coords:
+    Add the difference between 1's coords and 1's ideal coords to the 4 coords (1, 2, 3, 2026).
+    Check if the coords of the others now match the ideal coords (or if there is a stretch factor, simple division can check this. However I do not believe there will be a stretch factor).
+If there is no possible translation, multiply the x coords by -1 and look for a translation.
+Repeat this for (x, -y), and (-x, -y).
+One of those should be the solution, at which point the answer is the coords of 2026.
+
+This solution is split into 3 parts:
+    generating grid, already done in part 1
+    generating coords
+    finding and applying transformation

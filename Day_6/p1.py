@@ -29,7 +29,7 @@ def main(input_lines):
                 nodes[connection] = Node(connection)
             add_connection(nodes[connection], number)
 
-    print(list(map(lambda N: (N.number, N.connections), filter(lambda N: len(N.connections) not in [2,3,4], nodes.values()))))
+    #print(list(map(lambda N: (N.number, N.connections), filter(lambda N: len(N.connections) not in [2,3,4], nodes.values()))))
 
     while len(nodes) > 1:
         to_remove = []
@@ -44,6 +44,6 @@ def main(input_lines):
                       continue
                   nodes[number].connections.remove(bad_connection)
 
-    print(nodes.keys())
+    print(list(nodes.keys())[0])
 
         
